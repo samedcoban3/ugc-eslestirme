@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { ArrowRight, Check, Play, X } from "lucide-react";
 import { VideoPackage } from "@/data/creators";
+import { BRAND_NAME } from "@/lib/config";
 
 const HOOK_ANGLES = [
   {
@@ -195,7 +196,7 @@ export function ComparisonSection() {
               Tek Tek Üretici Aramak
             </div>
             <div className="md:col-span-5 hidden md:block text-accent">
-              Ajans Adı İle Çalışmak
+              {BRAND_NAME} İle Çalışmak
             </div>
           </div>
 

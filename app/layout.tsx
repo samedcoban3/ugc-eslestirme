@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Instrument_Serif, Plus_Jakarta_Sans } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
+import { BRAND_NAME, SITE_URL } from "@/lib/config";
 import "./globals.css";
 
 const instrumentSerif = Instrument_Serif({
@@ -17,13 +19,28 @@ const plusJakartaSans = Plus_Jakarta_Sans({
   display: "swap",
 });
 
+const DESCRIPTION =
+  "Markanıza uygun UGC üreticiyi bulun: niş, platform ve bütçenize göre puanlanmış yerli üreticiler. TikTok, Reels ve Meta reklamları için UGC video.";
+
 export const metadata: Metadata = {
-  title: "Ajans Adı — UGC Reklam Videosu Stüdyosu",
-  description:
-    "TikTok, Instagram Reels ve Meta reklamları için yerli üreticilerle çekilen UGC videoları. Her videoda 3 kanca, 48–72 saatte teslim.",
-  other: {
-    "page-type": "service",
-    "site-kind": "other",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: `${BRAND_NAME} — Markanıza uygun UGC üreticiyi bulun`,
+    template: `%s | ${BRAND_NAME}`,
+  },
+  description: DESCRIPTION,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    locale: "tr_TR",
+    siteName: BRAND_NAME,
+    title: `${BRAND_NAME} — Markanıza uygun UGC üreticiyi bulun`,
+    description: DESCRIPTION,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${BRAND_NAME} — Markanıza uygun UGC üreticiyi bulun`,
+    description: DESCRIPTION,
   },
 };
 
@@ -42,6 +59,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           İçeriğe geç
         </a>
         {children}
+        <Analytics />
       </body>
     </html>
   );

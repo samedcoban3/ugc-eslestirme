@@ -29,6 +29,10 @@ import {
   MatchedCreator,
   VideoPackage,
 } from "@/data/creators";
+import { JsonLd } from "@/components/JsonLd";
+import { FAQS } from "@/data/faqs";
+import { BRAND_NAME } from "@/lib/config";
+import { faqLd, organizationLd } from "@/lib/jsonld";
 import { track } from "@/lib/track";
 
 type MatchState = "idle" | "loading" | "matched" | "searching" | "error";
@@ -203,10 +207,12 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen flex flex-col bg-bone text-ink">
+      <JsonLd data={organizationLd()} />
+      <JsonLd data={faqLd(FAQS)} />
       <header ref={headerRef} className="sticky top-0 z-40 bg-bone/90 backdrop-blur-md border-b border-line">
         <div className="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
           <a href="#" className="font-display text-2xl text-ink">
-            Ajans Adı
+            {BRAND_NAME}
           </a>
 
           <nav

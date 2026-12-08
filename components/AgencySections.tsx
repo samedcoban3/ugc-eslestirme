@@ -3,7 +3,9 @@
 import React, { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowRight, ChevronDown, Mail, MapPin } from "lucide-react";
+import { ArrowRight, ChevronDown } from "lucide-react";
+import { FAQS } from "@/data/faqs";
+import { BRAND_NAME } from "@/lib/config";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -184,25 +186,6 @@ export function ServicesList() {
   );
 }
 
-const FAQS = [
-  {
-    q: "Reklam kullanım hakkı fiyata dahil mi?",
-    a: "Evet. Videolar Meta, TikTok, Instagram ve YouTube Shorts reklamlarında süresiz kullanım hakkıyla gelir. Ek lisans ücreti yok.",
-  },
-  {
-    q: "Ürünümü üreticiye nasıl ulaştırırım?",
-    a: "Eşleşme onaylanınca üreticinin kargo bilgisini paylaşıyoruz. Ürün teslim alındığı gün 48–72 saatlik çekim takvimi başlar.",
-  },
-  {
-    q: "Revize hakkım var mı?",
-    a: "Her pakette 1 tur ücretsiz revize var: kurgu temposu, altyazı, ekran yazıları ya da seslendirme.",
-  },
-  {
-    q: "Ödeme nasıl ilerliyor?",
-    a: "Brief ve eşleşme aşamasında ödeme alınmaz. Müsaitlik ve senaryolar onaylandıktan sonra fatura kesilir ve prodüksiyon başlar.",
-  },
-];
-
 export function FaqAndFooter({
   onStartMatching,
 }: {
@@ -305,18 +288,7 @@ export function FaqAndFooter({
 
           <div className="mt-20 pt-8 border-t border-bone/15 flex flex-col sm:flex-row sm:items-center justify-between gap-6 text-sm text-bone/70">
             <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-              <span className="font-display text-2xl text-bone">Ajans Adı</span>
-              <span className="inline-flex items-center gap-1.5">
-                <MapPin className="w-4 h-4" />
-                Moda Caddesi, Kadıköy / İstanbul
-              </span>
-              <a
-                href="mailto:merhaba@ajans.example"
-                className="inline-flex items-center gap-1.5 hover:text-bone"
-              >
-                <Mail className="w-4 h-4" />
-                merhaba@ajans.example
-              </a>
+              <span className="font-display text-2xl text-bone">{BRAND_NAME}</span>
             </div>
             <nav aria-label="Alt menü" className="flex items-center gap-6">
               <a href="#formatlar" className="py-2 hover:text-bone">
@@ -330,6 +302,9 @@ export function FaqAndFooter({
               </a>
               <a href="#eslesme" className="py-2 hover:text-bone">
                 Eşleşme
+              </a>
+              <a href="/kvkk" className="py-2 hover:text-bone">
+                KVKK
               </a>
             </nav>
           </div>
