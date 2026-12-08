@@ -8,6 +8,7 @@ import { HowItWorks } from "@/components/HowItWorks";
 import { JsonLd } from "@/components/JsonLd";
 import { MatchModal } from "@/components/MatchModal";
 import { MatchSection, type MatchState } from "@/components/MatchSection";
+import { PhoneScroller } from "@/components/PhoneScroller";
 import { NicheGrid } from "@/components/NicheGrid";
 import { SelectionBar } from "@/components/SelectionBar";
 import { FaqSection, SiteFooter } from "@/components/SiteFooter";
@@ -145,6 +146,7 @@ export default function HomePage() {
           onSubmit={handleSubmit}
         />
 
+        <PhoneScroller />
         <HowItWorks />
         <NicheGrid />
         <CreatorBand onApply={openApply} />

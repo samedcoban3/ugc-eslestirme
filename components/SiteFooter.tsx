@@ -57,7 +57,7 @@ export function SiteFooter({ reserveBar = false }: { reserveBar?: boolean }) {
         >
           CC BY 2.0
         </a>
-        .
+        . Örnek videolar: Mixkit.
       </p>
     </footer>
   );
