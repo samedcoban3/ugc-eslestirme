@@ -16,6 +16,15 @@ const TURNAROUND_POINTS: Record<Turnaround, number> = {
   "3 Gün": 4,
 };
 
+const RANK: Record<Turnaround, number> = { "24 Saat": 0, "48 Saat": 1, "3 Gün": 2 };
+
+function turnaroundPoints(wanted: BriefState["turnaround"], actual: Turnaround): number {
+  if (!wanted || wanted === "any") return TURNAROUND_POINTS[actual];
+  const slower = RANK[actual] - RANK[wanted];
+  if (slower <= 0) return 10;
+  return slower === 1 ? 4 : 0;
+}
+
 function budgetPoints(price: number, budgetMax: number): number {
   if (price <= budgetMax) return WEIGHTS.budget;
   if (budgetMax <= 0) return 0;
@@ -41,7 +50,7 @@ export function scoreCreator(
       stylePoints +
       (platformHit ? WEIGHTS.platform : 0) +
       budgetPoints(creator.pricePerVideo, brief.budgetMax) +
-      TURNAROUND_POINTS[creator.turnaround]
+      turnaroundPoints(brief.turnaround, creator.turnaround)
   );
 
   const parts: string[] = [];

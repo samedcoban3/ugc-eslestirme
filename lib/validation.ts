@@ -30,6 +30,7 @@ export const briefSchema = z
     videoPackage: packageEnum,
     budgetMin: z.number().int().min(0),
     budgetMax: z.number().int().max(100000),
+    turnaround: z.union([turnaroundEnum, z.literal("any")]).optional(),
   })
   .refine((b) => b.budgetMax >= b.budgetMin, {
     path: ["budgetMax"],

@@ -2,10 +2,8 @@
 
 import { ArrowRight, Check, ChevronDown } from "lucide-react";
 import {
-  VIDEO_PACKAGES,
   VIDEO_STYLES,
   type BriefState,
-  type VideoPackage,
   type VideoStyle,
 } from "@/data/creators";
 
@@ -93,25 +91,6 @@ export function RefinePanel({ brief, onChange, onSubmit }: RefinePanelProps) {
                 </button>
               );
             })}
-          </div>
-        </div>
-
-        <div>
-          <span className="mb-3 block text-sm font-semibold text-ink">Kaç video?</span>
-          <div className="flex flex-wrap gap-2">
-            {VIDEO_PACKAGES.map((pkg) => (
-              <button
-                key={pkg.id}
-                type="button"
-                onClick={() =>
-                  onChange({ ...brief, videoPackage: pkg.id as VideoPackage })
-                }
-                aria-pressed={brief.videoPackage === pkg.id}
-                className={pill(brief.videoPackage === pkg.id)}
-              >
-                {pkg.id}
-              </button>
-            ))}
           </div>
         </div>
 

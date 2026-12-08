@@ -61,6 +61,24 @@ describe("scoreCreator", () => {
   });
 });
 
+describe("istenen teslim süresi", () => {
+  it("süre belirtilmezse eski puanlama aynen geçerli", () => {
+    expect(scoreCreator({ ...brief, turnaround: "any" }, creator()).score).toBe(97);
+  });
+
+  it("istenen süre içinde teslim eden tam süre puanı alır", () => {
+    expect(scoreCreator({ ...brief, turnaround: "48 Saat" }, creator({ turnaround: "48 Saat" })).score).toBe(100);
+    expect(scoreCreator({ ...brief, turnaround: "48 Saat" }, creator({ turnaround: "24 Saat" })).score).toBe(100);
+  });
+
+  it("istenenden yavaş teslim eden kademeli düşer", () => {
+    const b = { ...brief, turnaround: "24 Saat" as const };
+    expect(scoreCreator(b, creator({ turnaround: "24 Saat" })).score).toBe(100);
+    expect(scoreCreator(b, creator({ turnaround: "48 Saat" })).score).toBe(94);
+    expect(scoreCreator(b, creator({ turnaround: "3 Gün" })).score).toBe(90);
+  });
+});
+
 describe("rankCreators", () => {
   it("eşit puanda düşük fiyatlıyı öne alır", () => {
     const a = creator({ id: "a", pricePerVideo: 1800 });

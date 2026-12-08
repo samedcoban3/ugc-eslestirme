@@ -30,6 +30,7 @@ export const DEFAULT_BRIEF: BriefState = {
   videoPackage: VIDEO_PACKAGES.find((p) => p.id.includes("Önerilen"))!.id,
   budgetMin: DEFAULT_RANGE.min,
   budgetMax: DEFAULT_RANGE.max,
+  turnaround: "any",
 };
 
 export function budgetRangeIdFor(min: number, max: number): string {

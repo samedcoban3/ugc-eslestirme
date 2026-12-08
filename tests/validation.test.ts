@@ -35,6 +35,13 @@ describe("briefSchema", () => {
   it("geçerli brief'i kabul eder", () => {
     expect(briefSchema.safeParse(brief).success).toBe(true);
   });
+  it("teslim süresi filtresini kabul eder, verilmezse atlar, geçersizi reddeder", () => {
+    expect(briefSchema.safeParse({ ...brief, turnaround: "24 Saat" }).success).toBe(true);
+    expect(briefSchema.safeParse({ ...brief, turnaround: "any" }).success).toBe(true);
+    expect(briefSchema.safeParse(brief).success).toBe(true);
+    expect(briefSchema.safeParse({ ...brief, turnaround: "1 Saat" }).success).toBe(false);
+  });
+
   it("budgetMax < budgetMin reddedilir", () => {
     expect(briefSchema.safeParse({ ...brief, budgetMin: 3000, budgetMax: 1000 }).success).toBe(false);
   });

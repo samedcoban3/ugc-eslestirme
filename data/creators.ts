@@ -27,6 +27,8 @@ export interface BriefState {
   videoPackage: VideoPackage;
   budgetMin: number;
   budgetMax: number;
+  /** İstenen en uzun teslim süresi; verilmezse ya da "any" ise süre filtresi yok. */
+  turnaround?: Turnaround | "any";
 }
 
 export type Turnaround = "24 Saat" | "48 Saat" | "3 Gün";
