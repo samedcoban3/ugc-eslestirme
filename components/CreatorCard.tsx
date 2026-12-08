@@ -30,9 +30,19 @@ export function CreatorCard({
           creator.id
         )} flex items-center justify-center select-none`}
       >
-        <span className="font-display text-5xl text-ink/80" aria-hidden="true">
-          {initialsOf(creator.name)}
-        </span>
+        {creator.photoUrl ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={creator.photoUrl}
+            alt=""
+            loading="lazy"
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+        ) : (
+          <span className="font-display text-5xl text-ink/80" aria-hidden="true">
+            {initialsOf(creator.name)}
+          </span>
+        )}
         <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-paper/90 text-ink text-[10px] font-semibold leading-tight max-w-[70%]">
           {creator.styles[0]}
         </span>

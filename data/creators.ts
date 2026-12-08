@@ -46,6 +46,7 @@ export interface PublicCreator {
   turnaround: Turnaround;
   sampleVideoUrl: string;
   bio: string;
+  photoUrl?: string;
 }
 
 export interface MatchedCreator extends PublicCreator {

@@ -21,6 +21,7 @@ function toPublicMatch(c: MatchedCreator): MatchedCreator {
     turnaround: c.turnaround,
     sampleVideoUrl: c.sampleVideoUrl,
     bio: c.bio,
+    photoUrl: c.photoUrl,
     matchScore: c.matchScore,
     matchReason: c.matchReason,
   };

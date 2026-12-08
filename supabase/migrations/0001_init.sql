@@ -13,6 +13,7 @@ create table public.creators (
   turnaround text not null,
   sample_video_url text not null,
   bio text not null default '',
+  photo_url text,
   status text not null default 'pending' check (status in ('pending','approved','rejected')),
   created_at timestamptz not null default now()
 );

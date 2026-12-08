@@ -7,12 +7,13 @@ import type {
   VideoPackage,
   VideoStyle,
 } from "@/data/creators";
+import { safePhotoUrl } from "@/lib/photo";
 import { slugify } from "@/lib/slug";
 import { getAdminClient } from "@/lib/supabase-admin";
 import type { BrandRequestInput, CreatorApplication } from "@/lib/validation";
 
 const PUBLIC_COLUMNS =
-  "id,slug,name,handle,city,niches,styles,platforms,price_per_video,turnaround,sample_video_url,bio";
+  "id,slug,name,handle,city,niches,styles,platforms,price_per_video,turnaround,sample_video_url,bio,photo_url";
 
 type CreatorRow = {
   id: string;
@@ -27,6 +28,7 @@ type CreatorRow = {
   turnaround: Turnaround;
   sample_video_url: string;
   bio: string;
+  photo_url?: string | null;
   whatsapp?: string;
   email?: string;
   status?: string;
@@ -47,6 +49,7 @@ function toPublic(r: CreatorRow): PublicCreator {
     turnaround: r.turnaround,
     sampleVideoUrl: r.sample_video_url,
     bio: r.bio,
+    photoUrl: safePhotoUrl(r.photo_url),
   };
 }
 
