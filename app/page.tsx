@@ -146,7 +146,7 @@ export default function HomePage() {
           onSubmit={handleSubmit}
         />
 
-        <PhoneScroller />
+        <PhoneScroller refreshKey={matchState} />
         <HowItWorks />
         <NicheGrid />
         <CreatorBand onApply={openApply} />
