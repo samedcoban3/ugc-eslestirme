@@ -12,7 +12,7 @@ interface SiteHeaderProps {
 export function SiteHeader({ onStartBrief, onApplyAsCreator }: SiteHeaderProps) {
   return (
     <header className="fixed inset-x-0 top-3 sm:top-4 z-40 px-3 sm:px-6">
-      <div className="mx-auto flex h-14 max-w-5xl items-center justify-between gap-3 rounded-full border border-line bg-paper pl-5 pr-2 shadow-[0_4px_20px_rgba(40,36,34,0.06)]">
+      <div className="mx-auto flex h-14 max-w-5xl items-center justify-between gap-3 rounded-full border border-line bg-paper pl-5 pr-2 shadow-[0_4px_20px_rgba(14,47,51,0.06)]">
         <Link href="/" className="inline-flex min-h-[44px] items-center font-display text-xl text-ink">
           {BRAND_NAME}
         </Link>

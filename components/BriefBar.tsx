@@ -39,7 +39,7 @@ export function BriefBar({ brief, onChange, onSubmit, submitting }: BriefBarProp
         if (!budgetInvalid && !submitting) onSubmit();
       }}
       aria-label="Kampanya brief formu"
-      className="mx-auto flex w-full max-w-4xl flex-col gap-1 rounded-3xl border border-line bg-paper p-2 text-left shadow-[0_8px_30px_rgba(40,36,34,0.07)] sm:flex-row sm:items-center sm:rounded-full"
+      className="mx-auto flex w-full max-w-4xl flex-col gap-1 rounded-3xl border border-line bg-paper p-2 text-left shadow-[0_8px_30px_rgba(14,47,51,0.07)] sm:flex-row sm:items-center sm:rounded-full"
     >
       <div className={`${field} sm:flex-[1.6]`}>
         <label htmlFor="bar-niche" className="pointer-events-none absolute left-5 top-2.5 z-10 block text-xs text-muted">

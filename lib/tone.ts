@@ -1,8 +1,8 @@
 export const TONES = [
-  "bg-[#ebe5d8]",
-  "bg-[#dfe9e1]",
-  "bg-[#efe3d9]",
-  "bg-[#e4e2dd]",
+  "bg-[#d6eef0]",
+  "bg-[#e3f0ec]",
+  "bg-[#e6eef5]",
+  "bg-[#dde9ea]",
 ];
 
 export function frameTone(id: string): string {
