@@ -1,18 +1,10 @@
 import type { Metadata } from "next";
-import { Instrument_Serif, Plus_Jakarta_Sans } from "next/font/google";
+import { Instrument_Sans } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { BRAND_NAME, SITE_URL } from "@/lib/config";
 import "./globals.css";
 
-const instrumentSerif = Instrument_Serif({
-  variable: "--font-display",
-  subsets: ["latin", "latin-ext"],
-  weight: "400",
-  style: ["normal", "italic"],
-  display: "swap",
-});
-
-const plusJakartaSans = Plus_Jakarta_Sans({
+const instrumentSans = Instrument_Sans({
   variable: "--font-sans",
   subsets: ["latin", "latin-ext"],
   weight: ["400", "500", "600", "700"],
@@ -49,7 +41,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="tr"
       data-type="service"
-      className={`${instrumentSerif.variable} ${plusJakartaSans.variable} h-full antialiased`}
+      className={`${instrumentSans.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-bone text-ink font-sans selection:bg-accent selection:text-bone">
         <a

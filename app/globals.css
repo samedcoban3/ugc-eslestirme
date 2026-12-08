@@ -1,31 +1,83 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-bone: #f4efe6;
-  --color-paper: #fbf8f2;
-  --color-ink: #1c1814;
-  --color-muted: #6b6258;
-  --color-line: #ddd5c7;
-  --color-accent: #2f4a3a;
-  --color-accent-soft: #e3e8dd;
-  --font-sans: var(--font-sans), "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-display: var(--font-display), "Instrument Serif", Georgia, serif;
+  --color-bone: #f6fbfb;
+  --color-paper: #ffffff;
+  --color-ink: #0e2f33;
+  --color-muted: #4d686b;
+  --color-line: #d3e6e7;
+  --color-accent: #14727a;
+  --color-accent-soft: #e3f4f5;
+  --color-highlight: #1b8c95;
+  --color-aqua: #85ced1;
+  --font-sans: var(--font-sans), "Instrument Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: var(--font-sans), "Instrument Sans", -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 html {
   scroll-behavior: smooth;
-  background-color: #f4efe6;
+  background-color: #f6fbfb;
 }
 
 body {
-  background-color: #f4efe6;
-  color: #1c1814;
+  background-color: #f6fbfb;
+  color: #0e2f33;
   overflow-x: hidden;
 }
 
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+em {
+  font-style: normal;
+}
+
+h1 em,
+h2 em {
+  color: var(--color-highlight);
+}
+
 :focus-visible {
-  outline: 2px solid #2f4a3a;
+  outline: 2px solid #14727a;
   outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes enter {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .enter {
+    animation: enter 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: var(--enter-delay, 0ms);
+  }
+
+  .reveal[data-armed="true"] .step {
+    opacity: 0;
+    transform: translateY(14px);
+    transition:
+      opacity 0.5s ease,
+      transform 0.5s ease;
+    transition-delay: calc(var(--i, 0) * 120ms);
+  }
+
+  .reveal[data-armed="true"][data-seen="true"] .step {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
