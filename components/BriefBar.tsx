@@ -18,10 +18,10 @@ interface BriefBarProps {
 }
 
 const field =
-  "relative min-w-0 rounded-2xl sm:rounded-full px-5 py-2.5 transition-colors hover:bg-bone focus-within:bg-bone focus-within:ring-2 focus-within:ring-accent";
+  "relative min-w-0 min-h-[60px] rounded-2xl sm:rounded-full transition-colors hover:bg-bone focus-within:bg-bone focus-within:ring-2 focus-within:ring-accent";
 
 const select =
-  "w-full appearance-none bg-transparent pr-6 text-[15px] font-medium text-ink focus:outline-none cursor-pointer min-h-[28px]";
+  "absolute inset-0 h-full w-full appearance-none rounded-2xl bg-transparent pl-5 pr-10 pt-6 pb-1.5 text-[15px] font-medium text-ink focus:outline-none cursor-pointer sm:rounded-full";
 
 export function BriefBar({ brief, onChange, onSubmit, submitting }: BriefBarProps) {
   const rangeId = budgetRangeIdFor(brief.budgetMin, brief.budgetMax);
@@ -42,7 +42,7 @@ export function BriefBar({ brief, onChange, onSubmit, submitting }: BriefBarProp
       className="mx-auto flex w-full max-w-4xl flex-col gap-1 rounded-3xl border border-line bg-paper p-2 text-left shadow-[0_8px_30px_rgba(40,36,34,0.07)] sm:flex-row sm:items-center sm:rounded-full"
     >
       <div className={`${field} sm:flex-[1.6]`}>
-        <label htmlFor="bar-niche" className="block text-xs text-muted">
+        <label htmlFor="bar-niche" className="pointer-events-none absolute left-5 top-2.5 z-10 block text-xs text-muted">
           Sektör
         </label>
         <select
@@ -57,11 +57,11 @@ export function BriefBar({ brief, onChange, onSubmit, submitting }: BriefBarProp
             </option>
           ))}
         </select>
-        <ChevronDown className="pointer-events-none absolute right-4 bottom-3.5 h-4 w-4 text-muted" />
+        <ChevronDown className="pointer-events-none absolute right-4 bottom-[22px] z-10 h-4 w-4 text-muted" />
       </div>
 
       <div className={`${field} sm:flex-[1.4]`}>
-        <label htmlFor="bar-platform" className="block text-xs text-muted">
+        <label htmlFor="bar-platform" className="pointer-events-none absolute left-5 top-2.5 z-10 block text-xs text-muted">
           Platform
         </label>
         <select
@@ -78,11 +78,11 @@ export function BriefBar({ brief, onChange, onSubmit, submitting }: BriefBarProp
             </option>
           ))}
         </select>
-        <ChevronDown className="pointer-events-none absolute right-4 bottom-3.5 h-4 w-4 text-muted" />
+        <ChevronDown className="pointer-events-none absolute right-4 bottom-[22px] z-10 h-4 w-4 text-muted" />
       </div>
 
       <div className={`${field} sm:flex-1`}>
-        <label htmlFor="bar-budget" className="block text-xs text-muted">
+        <label htmlFor="bar-budget" className="pointer-events-none absolute left-5 top-2.5 z-10 block text-xs text-muted">
           Video başı bütçe
         </label>
         <select
@@ -102,7 +102,7 @@ export function BriefBar({ brief, onChange, onSubmit, submitting }: BriefBarProp
             </option>
           ))}
         </select>
-        <ChevronDown className="pointer-events-none absolute right-4 bottom-3.5 h-4 w-4 text-muted" />
+        <ChevronDown className="pointer-events-none absolute right-4 bottom-[22px] z-10 h-4 w-4 text-muted" />
       </div>
 
       <button

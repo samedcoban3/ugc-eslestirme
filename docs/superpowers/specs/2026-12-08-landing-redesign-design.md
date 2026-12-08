@@ -43,7 +43,7 @@ MVP'nin tek sorusu: marka gelip brief bırakıyor mu? Mevcut sayfa eski bir ajan
 
 **Yazı:** Instrument Sans (Google, `next/font`), başlıklarda ağırlık 500, sıkı satır aralığı (~1.1), harf aralığı normal. Serif (Instrument Serif) tamamen kalkar.
 
-**Şekil:** Butonlar ~18 px yarıçaplı yuvarlak dikdörtgen (Twirl gibi, tam hap değil). Üst menü ve brief çubuğu hap biçimli. Kartlar 20 px. İkincil buton beyaz, yumuşak gölgeli.
+**Şekil:** Butonlar hap biçimli (`rounded-full`). Twirl'ün ~18 px köşesi 44–52 px yükseklikte neredeyse aynı görünür; bu bilinçli bir sapmadır. Üst menü ve brief çubuğu hap biçimli. Kartlar 20 px. İkincil buton beyaz, yumuşak gölgeli.
 
 **Metin tonu:** Düz, kısa Türkçe. Başlık kategoriyi ve alıcıyı söyler. İlk ekranda tek somut olgu. Taslak başlık: "Markanıza uygun **UGC üreticiyi** bulalım." (vurgu: "UGC üreticiyi"). Alt satır: "Brief'inizi bırakın, 48 saat içinde dönelim." Düğme: "Üreticileri eşleştir".
 
@@ -56,7 +56,7 @@ MVP'nin tek sorusu: marka gelip brief bırakıyor mu? Mevcut sayfa eski bir ajan
 1. **Hero.** Yüzen hap menü (logo, "Üretici misin?", "Brief başlat"). Başlık, alt satır, hap biçimli brief çubuğu: Sektör, Platform, Bütçe aralığı, "Üreticileri eşleştir". Altında altı sektör bağlantısı (`/ugc/<slug>`, iç link). "Ücretsiz · kart yok" tek satır. Mobilde çubuk dikey yığılır, her alan 44 px+.
 2. **Nasıl çalışır.** Üç adım (brief bırakın, biz puanlarız, 48 saatte dönüş) ve yan yana iki-üç detay fotoğrafı. Tek "an" burada.
 3. **Eşleşme alanı.** Çubuk gönderilince hero'nun hemen altında açılır: iyi eşleşme ≥3 ise puanlı gerçek üretici kartları, değilse "sizin için üretici arıyoruz" durumu. İnce ayar paneli (video tarzı, süre, paket, ürün notu) burada, çubukta yer almayan alanlar varsayılanla başlar. Son adım mevcut talep penceresi (KVKK onaylı). İş mantığı değişmez, yalnızca yerleşim.
-4. **Sektörler.** Altı sektör kartı, SEO iç linkleri, fotoğraf destekli.
+4. **Sektörler.** Altı sektör kartı, SEO iç linkleri, yalnızca tipografi (sektörle eşleşen gerçek fotoğraf olmadığı için görsel yok).
 5. **Üretici misin?** Tek ekranlık düz bant, mevcut başvuru penceresine açılır.
 6. **SSS + alt bilgi.** Mevcut SSS verisi, mevcut KVKK bağlantısı.
 

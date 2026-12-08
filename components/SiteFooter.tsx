@@ -34,20 +34,31 @@ export function SiteFooter() {
       <div className="mx-auto flex max-w-5xl flex-col justify-between gap-6 px-5 text-sm text-muted sm:flex-row sm:items-center sm:px-8">
         <span className="font-display text-xl text-ink">{BRAND_NAME}</span>
         <nav aria-label="Alt menü" className="flex flex-wrap items-center gap-x-6">
-          <a href="#nasil" className="py-2 hover:text-ink">
+          <a href="#nasil" className="inline-flex min-h-[44px] items-center hover:text-ink">
             Nasıl çalışır
           </a>
-          <a href="#sektorler" className="py-2 hover:text-ink">
+          <a href="#sektorler" className="inline-flex min-h-[44px] items-center hover:text-ink">
             Sektörler
           </a>
-          <a href="#sss" className="py-2 hover:text-ink">
+          <a href="#sss" className="inline-flex min-h-[44px] items-center hover:text-ink">
             SSS
           </a>
-          <Link href="/kvkk" className="py-2 hover:text-ink">
+          <Link href="/kvkk" className="inline-flex min-h-[44px] items-center hover:text-ink">
             KVKK
           </Link>
         </nav>
       </div>
+      <p className="mx-auto mt-6 max-w-5xl px-5 text-xs text-muted sm:px-8">
+        Fotoğraflar: Shixart1985, Wikimedia Commons,{" "}
+        <a
+          href="https://creativecommons.org/licenses/by/2.0"
+          rel="noopener noreferrer"
+          className="underline underline-offset-2 hover:text-ink"
+        >
+          CC BY 2.0
+        </a>
+        .
+      </p>
     </footer>
   );
 }
