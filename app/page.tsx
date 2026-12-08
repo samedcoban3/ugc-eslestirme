@@ -1,69 +1,353 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
+import React, { useEffect, useMemo, useRef, useState } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { ArrowRight, ChevronDown, ChevronUp } from "lucide-react";
+import {
+  AgencyPackages,
+  ComparisonSection,
+  HookLab,
+} from "@/components/AgencyDeepDive";
+import {
+  FaqAndFooter,
+  ScrollStatement,
+  ServicesList,
+} from "@/components/AgencySections";
+import { BriefBuilder } from "@/components/BriefBuilder";
+import { CreatorApplyModal } from "@/components/CreatorApplyModal";
+import { CreatorCard } from "@/components/CreatorCard";
+import { Hero } from "@/components/Hero";
+import { MatchModal } from "@/components/MatchModal";
+import { ProcessChat } from "@/components/ProcessChat";
+import { ReelWall } from "@/components/ReelWall";
+import { SelectionBar } from "@/components/SelectionBar";
+import { ThreePhoneSpread } from "@/components/ThreePhoneSpread";
+import {
+  BriefState,
+  DEMO_PRESETS,
+  VideoPackage,
+  matchCreators,
+} from "@/data/creators";
+
+gsap.registerPlugin(ScrollTrigger);
+
+const DEFAULT_BRIEF: BriefState = {
+  productDescription:
+    "Doğal içerikli cilt bakım serumu satıyoruz, TikTok ve Reels için dönüşüm odaklı video lazım.",
+  niche: "Kozmetik & Bakım",
+  styles: ["Kanca + Problem/Çözüm", "Kullanıcı Deneyimi (Testimonial)"],
+  platform: "TikTok",
+  videoPackage: "3 Video Paketi (Önerilen)",
+};
+
+export default function HomePage() {
+  const [brief, setBrief] = useState<BriefState>(DEFAULT_BRIEF);
+  const [activePresetId, setActivePresetId] = useState<string | null>(
+    "cosmetics"
+  );
+  const [committedBrief, setCommittedBrief] =
+    useState<BriefState>(DEFAULT_BRIEF);
+  const [hasMatchedOnce, setHasMatchedOnce] = useState(false);
+  const [showAll, setShowAll] = useState(false);
+  const [selectedIds, setSelectedIds] = useState<string[]>([]);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isApplyOpen, setIsApplyOpen] = useState(false);
+
+  const headerRef = useRef<HTMLElement | null>(null);
+  const matcherRef = useRef<HTMLElement | null>(null);
+  const resultsRef = useRef<HTMLDivElement | null>(null);
+  const isFirstRender = useRef(true);
+
+  const matchedCreators = useMemo(
+    () => matchCreators(committedBrief),
+    [committedBrief]
+  );
+  const visibleCreators = showAll
+    ? matchedCreators
+    : matchedCreators.slice(0, 4);
+  const remainingCount = Math.max(0, matchedCreators.length - 4);
+  const selectedCreators = useMemo(
+    () => matchedCreators.filter((c) => selectedIds.includes(c.id)),
+    [matchedCreators, selectedIds]
+  );
+
+  useEffect(() => {
+    const header = headerRef.current;
+    if (!header) return;
+    let hidden = false;
+    const st = ScrollTrigger.create({
+      start: 0,
+      end: "max",
+      onUpdate: (self) => {
+        const shouldHide = self.direction === 1 && self.scroll() > 240;
+        if (shouldHide !== hidden) {
+          hidden = shouldHide;
+          gsap.to(header, {
+            yPercent: shouldHide ? -100 : 0,
+            duration: 0.35,
+            ease: "power2.out",
+            overwrite: true,
+          });
+        }
+      },
+    });
+    document.fonts?.ready.then(() => ScrollTrigger.refresh());
+    return () => st.kill();
+  }, []);
+
+  useEffect(() => {
+    if (isFirstRender.current) {
+      isFirstRender.current = false;
+      return;
+    }
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const ctx = gsap.context(() => {
+      gsap.from(".gsap-creator-card", {
+        y: 14,
+        opacity: 0,
+        duration: 0.4,
+        stagger: 0.05,
+        ease: "power2.out",
+        clearProps: "transform,opacity",
+      });
+    }, resultsRef);
+    return () => ctx.revert();
+  }, [committedBrief, showAll]);
+
+  const scrollToMatcher = () =>
+    matcherRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+
+  const scrollToFormats = () =>
+    document
+      .getElementById("formatlar")
+      ?.scrollIntoView({ behavior: "smooth", block: "start" });
+
+  const handleBriefChange = (next: BriefState) => {
+    setBrief(next);
+    setActivePresetId(null);
+  };
+
+  const handleSelectPreset = (presetId: string) => {
+    const preset = DEMO_PRESETS.find((p) => p.id === presetId);
+    if (!preset) return;
+    setBrief(preset.brief);
+    setActivePresetId(preset.id);
+    setCommittedBrief(preset.brief);
+    setHasMatchedOnce(true);
+    setShowAll(false);
+  };
+
+  const handleMatchSubmit = () => {
+    setCommittedBrief(brief);
+    setHasMatchedOnce(true);
+    setShowAll(false);
+    setTimeout(
+      () =>
+        resultsRef.current?.scrollIntoView({
+          behavior: "smooth",
+          block: "start",
+        }),
+      60
+    );
+  };
+
+  const toggleSelectCreator = (id: string) =>
+    setSelectedIds((prev) =>
+      prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]
+    );
+
+  const selectTopThree = () =>
+    setSelectedIds(matchedCreators.slice(0, 3).map((c) => c.id));
+
+  const handlePackageSelect = (pkg: VideoPackage) => {
+    const next = { ...brief, videoPackage: pkg };
+    setBrief(next);
+    setCommittedBrief(next);
+    setActivePresetId(null);
+    setHasMatchedOnce(true);
+    scrollToMatcher();
+  };
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <div className="min-h-screen flex flex-col bg-bone text-ink">
+      <header ref={headerRef} className="sticky top-0 z-40 bg-bone/90 backdrop-blur-md border-b border-line">
+        <div className="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+          <a href="#" className="font-display text-2xl text-ink">
+            Ajans Adı
+          </a>
+
+          <nav
+            aria-label="Ana menü"
+            className="hidden md:flex items-center gap-7 text-sm font-medium text-muted"
+          >
+            <a href="#formatlar" className="hover:text-ink transition-colors">
+              Formatlar
+            </a>
+            <a href="#kanca-lab" className="hover:text-ink transition-colors">
+              Kanca Lab
+            </a>
+            <a href="#paketler" className="hover:text-ink transition-colors">
+              Paketler
+            </a>
+            <a href="#surec" className="hover:text-ink transition-colors">
+              Süreç
+            </a>
+            <a href="#eslesme" className="hover:text-ink transition-colors">
+              Eşleşme
+            </a>
+          </nav>
+
+          <div className="flex items-center gap-2.5 shrink-0">
+            <button
+              type="button"
+              onClick={() => setIsApplyOpen(true)}
+              className="hidden sm:inline-flex min-h-[44px] items-center px-4 py-2 rounded-full border border-line text-sm font-medium text-ink hover:border-ink transition-colors cursor-pointer"
+            >
+              Üretici Ol
+            </button>
+            <button
+              type="button"
+              onClick={scrollToMatcher}
+              className="min-h-[44px] inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-ink text-bone text-sm font-semibold hover:bg-accent active:scale-[0.98] transition-all cursor-pointer"
+            >
+              Brief Başlat
+              <ArrowRight className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main id="icerik" className="flex-1">
+        <Hero
+          onStartMatching={scrollToMatcher}
+          onJumpToFormats={scrollToFormats}
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
+
+        <ThreePhoneSpread />
+
+        <ReelWall id="formatlar" />
+
+        <ScrollStatement />
+
+        <HookLab />
+
+        <ComparisonSection />
+
+        <ServicesList />
+
+        <AgencyPackages onSelectPackage={handlePackageSelect} />
+
+        <ProcessChat id="surec" />
+
+        <section
+          id="eslesme"
+          ref={matcherRef}
+          aria-label="Üretici eşleştirme"
+          className="bg-bone py-24 sm:py-32 scroll-mt-16"
+        >
+          <div className="max-w-6xl mx-auto px-5 sm:px-8">
+            <div className="max-w-2xl mb-12">
+              <p className="text-sm font-medium text-muted mb-3">Eşleşme</p>
+              <h2 className="font-display text-4xl sm:text-6xl leading-[1.03] tracking-[-0.02em] text-ink">
+                Markanıza uyan <em className="italic text-accent">üreticiyi</em> seçin.
+              </h2>
+              <p className="mt-4 text-base text-muted leading-relaxed">
+                Ürününüzü anlatın, nişi ve platformu işaretleyin. 12 yerli
+                üretici arasından en uyumlu olanları açık fiyatlarıyla
+                gösterelim.
+              </p>
+            </div>
+
+            <BriefBuilder
+              brief={brief}
+              activePresetId={activePresetId}
+              onChange={handleBriefChange}
+              onSelectPreset={handleSelectPreset}
+              onSubmit={handleMatchSubmit}
+              hasMatchedOnce={hasMatchedOnce}
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+
+            <div ref={resultsRef} className="mt-16 scroll-mt-20">
+              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+                <div>
+                  <p className="text-sm font-medium text-accent mb-1">
+                    {hasMatchedOnce
+                      ? "Briefinize göre güncellendi"
+                      : "Örnek brief için öneriler"}
+                  </p>
+                  <h3 className="font-display text-3xl sm:text-4xl text-ink">
+                    {committedBrief.niche} · {committedBrief.platform}
+                  </h3>
+                </div>
+                <button
+                  type="button"
+                  onClick={selectTopThree}
+                  className="min-h-[44px] inline-flex items-center justify-center px-5 py-2.5 rounded-full border border-line text-sm font-semibold text-ink hover:border-ink transition-colors cursor-pointer self-start sm:self-auto"
+                >
+                  Önerilen 3’lü Paketi Seç
+                </button>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                {visibleCreators.map((creator) => (
+                  <div key={creator.id} className="gsap-creator-card flex">
+                    <CreatorCard
+                      creator={creator}
+                      isSelected={selectedIds.includes(creator.id)}
+                      onToggleSelect={toggleSelectCreator}
+                    />
+                  </div>
+                ))}
+              </div>
+
+              {remainingCount > 0 && (
+                <div className="mt-10 flex justify-center">
+                  <button
+                    type="button"
+                    onClick={() => setShowAll((p) => !p)}
+                    className="min-h-[48px] inline-flex items-center gap-2 px-6 py-3 rounded-full border border-line text-sm font-semibold text-ink hover:border-ink transition-colors cursor-pointer"
+                  >
+                    {showAll ? (
+                      <>
+                        İlk 4 Eşleşmeye Dön
+                        <ChevronUp className="w-4 h-4" />
+                      </>
+                    ) : (
+                      <>
+                        Tüm Eşleşmeleri Gör ({remainingCount})
+                        <ChevronDown className="w-4 h-4" />
+                      </>
+                    )}
+                  </button>
+                </div>
+              )}
+            </div>
+          </div>
+        </section>
+
+        <FaqAndFooter onStartMatching={scrollToMatcher} />
       </main>
+
+      <SelectionBar
+        selectedCreators={selectedCreators}
+        videoPackage={committedBrief.videoPackage}
+        onOpenModal={() => setIsModalOpen(true)}
+        onClear={() => setSelectedIds([])}
+      />
+
+      <MatchModal
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+        selectedCreators={selectedCreators}
+        brief={committedBrief}
+      />
+
+      <CreatorApplyModal
+        isOpen={isApplyOpen}
+        onClose={() => setIsApplyOpen(false)}
+      />
     </div>
   );
 }
+
