@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ArrowRight, ChevronDown, ChevronUp } from "lucide-react";
+import { MatchPreview } from "@/components/MatchPreview";
 import { CreatorCard } from "@/components/CreatorCard";
 import { RefinePanel } from "@/components/RefinePanel";
 import { formatTRY, type BriefState, type MatchedCreator } from "@/data/creators";
@@ -72,7 +73,7 @@ export function MatchSection({
     return () => ctx.revert();
   }, [matchState, creators, showAll]);
 
-  if (matchState === "idle") return null;
+  if (matchState === "idle") return <MatchPreview />;
 
   return (
     <section
