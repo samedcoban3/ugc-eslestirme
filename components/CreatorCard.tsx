@@ -4,7 +4,7 @@ import React from "react";
 import { Check, Clock, ExternalLink, MapPin, Plus } from "lucide-react";
 import { MatchedCreator, formatTRY } from "@/data/creators";
 import { initialsOf } from "@/lib/initials";
-import { frameTone } from "@/components/AgencySections";
+import { frameTone } from "@/lib/tone";
 
 interface CreatorCardProps {
   creator: MatchedCreator;
@@ -26,7 +26,7 @@ export function CreatorCard({
       }`}
     >
       <div
-        className={`relative h-36 w-full bg-gradient-to-br ${frameTone(
+        className={`relative h-36 w-full ${frameTone(
           creator.id
         )} flex items-center justify-center select-none`}
       >

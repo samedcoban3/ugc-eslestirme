@@ -18,10 +18,10 @@ interface BriefBarProps {
 }
 
 const field =
-  "relative flex-1 min-w-0 rounded-2xl sm:rounded-full px-5 py-2.5 transition-colors hover:bg-bone focus-within:bg-bone focus-within:ring-2 focus-within:ring-accent";
+  "relative min-w-0 rounded-2xl sm:rounded-full px-5 py-2.5 transition-colors hover:bg-bone focus-within:bg-bone focus-within:ring-2 focus-within:ring-accent";
 
 const select =
-  "w-full appearance-none bg-transparent pr-6 text-base font-medium text-ink focus:outline-none cursor-pointer min-h-[28px]";
+  "w-full appearance-none bg-transparent pr-6 text-[15px] font-medium text-ink focus:outline-none cursor-pointer min-h-[28px]";
 
 export function BriefBar({ brief, onChange, onSubmit, submitting }: BriefBarProps) {
   const rangeId = budgetRangeIdFor(brief.budgetMin, brief.budgetMax);
@@ -39,9 +39,9 @@ export function BriefBar({ brief, onChange, onSubmit, submitting }: BriefBarProp
         if (!budgetInvalid && !submitting) onSubmit();
       }}
       aria-label="Kampanya brief formu"
-      className="mx-auto flex w-full max-w-3xl flex-col gap-1 rounded-3xl border border-line bg-paper p-2 text-left shadow-[0_8px_30px_rgba(40,36,34,0.07)] sm:flex-row sm:items-center sm:rounded-full"
+      className="mx-auto flex w-full max-w-4xl flex-col gap-1 rounded-3xl border border-line bg-paper p-2 text-left shadow-[0_8px_30px_rgba(40,36,34,0.07)] sm:flex-row sm:items-center sm:rounded-full"
     >
-      <div className={field}>
+      <div className={`${field} sm:flex-[1.6]`}>
         <label htmlFor="bar-niche" className="block text-xs text-muted">
           Sektör
         </label>
@@ -60,7 +60,7 @@ export function BriefBar({ brief, onChange, onSubmit, submitting }: BriefBarProp
         <ChevronDown className="pointer-events-none absolute right-4 bottom-3.5 h-4 w-4 text-muted" />
       </div>
 
-      <div className={field}>
+      <div className={`${field} sm:flex-[1.4]`}>
         <label htmlFor="bar-platform" className="block text-xs text-muted">
           Platform
         </label>
@@ -81,7 +81,7 @@ export function BriefBar({ brief, onChange, onSubmit, submitting }: BriefBarProp
         <ChevronDown className="pointer-events-none absolute right-4 bottom-3.5 h-4 w-4 text-muted" />
       </div>
 
-      <div className={field}>
+      <div className={`${field} sm:flex-1`}>
         <label htmlFor="bar-budget" className="block text-xs text-muted">
           Video başı bütçe
         </label>
