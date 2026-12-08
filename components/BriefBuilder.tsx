@@ -31,6 +31,9 @@ const pill = (selected: boolean) =>
       : "bg-paper text-ink border-line hover:border-ink"
   }`;
 
+const budgetField =
+  "w-full min-h-[44px] rounded-xl border border-line bg-bone px-3 py-2 text-base text-ink tabular-nums focus:border-accent focus:outline-none";
+
 export function BriefBuilder({
   brief,
   activePresetId,
@@ -52,6 +55,11 @@ export function BriefBuilder({
   const setPlatform = (platform: Platform) => onChange({ ...brief, platform });
   const setPackage = (videoPackage: VideoPackage) =>
     onChange({ ...brief, videoPackage });
+  const setBudget = (key: "budgetMin" | "budgetMax", raw: string) => {
+    const n = Math.max(0, Math.round(Number(raw) || 0));
+    onChange({ ...brief, [key]: n });
+  };
+  const budgetInvalid = brief.budgetMax < brief.budgetMin;
 
   return (
     <div
@@ -189,13 +197,57 @@ export function BriefBuilder({
                 ))}
               </div>
             </div>
+
+            <div>
+              <span className="block text-sm font-semibold text-ink mb-3">
+                Video başı bütçe (₺)
+              </span>
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label htmlFor="budget-min" className="block text-xs text-muted mb-1.5">
+                    En az
+                  </label>
+                  <input
+                    id="budget-min"
+                    type="number"
+                    inputMode="numeric"
+                    min={0}
+                    step={250}
+                    value={brief.budgetMin}
+                    onChange={(e) => setBudget("budgetMin", e.target.value)}
+                    className={budgetField}
+                  />
+                </div>
+                <div>
+                  <label htmlFor="budget-max" className="block text-xs text-muted mb-1.5">
+                    En çok
+                  </label>
+                  <input
+                    id="budget-max"
+                    type="number"
+                    inputMode="numeric"
+                    min={0}
+                    step={250}
+                    value={brief.budgetMax}
+                    onChange={(e) => setBudget("budgetMax", e.target.value)}
+                    className={budgetField}
+                  />
+                </div>
+              </div>
+              {budgetInvalid && (
+                <p role="alert" className="mt-2 text-xs font-medium text-red-700">
+                  En çok tutar, en az tutardan küçük olamaz.
+                </p>
+              )}
+            </div>
           </div>
 
           <div className="space-y-3">
             <button
               type="button"
               onClick={onSubmit}
-              className="w-full min-h-[52px] inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-ink text-bone text-sm font-semibold hover:bg-accent active:scale-[0.98] transition-all cursor-pointer"
+              disabled={budgetInvalid}
+              className="w-full min-h-[52px] inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-ink text-bone text-sm font-semibold hover:bg-accent active:scale-[0.98] transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {hasMatchedOnce
                 ? "Eşleşmeleri Güncelle"

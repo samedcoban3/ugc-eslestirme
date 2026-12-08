@@ -26,9 +26,12 @@ import { ThreePhoneSpread } from "@/components/ThreePhoneSpread";
 import {
   BriefState,
   DEMO_PRESETS,
+  MatchedCreator,
   VideoPackage,
-  matchCreators,
 } from "@/data/creators";
+import { track } from "@/lib/track";
+
+type MatchState = "idle" | "loading" | "matched" | "searching" | "error";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -39,6 +42,8 @@ const DEFAULT_BRIEF: BriefState = {
   styles: ["Kanca + Problem/Çözüm", "Kullanıcı Deneyimi (Testimonial)"],
   platform: "TikTok",
   videoPackage: "3 Video Paketi (Önerilen)",
+  budgetMin: 1500,
+  budgetMax: 3000,
 };
 
 export default function HomePage() {
@@ -49,6 +54,9 @@ export default function HomePage() {
   const [committedBrief, setCommittedBrief] =
     useState<BriefState>(DEFAULT_BRIEF);
   const [hasMatchedOnce, setHasMatchedOnce] = useState(false);
+  const [matchState, setMatchState] = useState<MatchState>("idle");
+  const [matchedCreators, setMatchedCreators] = useState<MatchedCreator[]>([]);
+  const startedTracked = useRef(false);
   const [showAll, setShowAll] = useState(false);
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -59,10 +67,6 @@ export default function HomePage() {
   const resultsRef = useRef<HTMLDivElement | null>(null);
   const isFirstRender = useRef(true);
 
-  const matchedCreators = useMemo(
-    () => matchCreators(committedBrief),
-    [committedBrief]
-  );
   const visibleCreators = showAll
     ? matchedCreators
     : matchedCreators.slice(0, 4);
@@ -123,7 +127,35 @@ export default function HomePage() {
       .getElementById("formatlar")
       ?.scrollIntoView({ behavior: "smooth", block: "start" });
 
+  const runMatch = async (next: BriefState) => {
+    setCommittedBrief(next);
+    setHasMatchedOnce(true);
+    setShowAll(false);
+    setMatchState("loading");
+    try {
+      const res = await fetch("/api/match", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(next),
+      });
+      if (!res.ok) throw new Error("match failed");
+      const data = (await res.json()) as {
+        status: "matched" | "searching";
+        creators: MatchedCreator[];
+      };
+      setMatchedCreators(data.creators);
+      setMatchState(data.status);
+    } catch {
+      setMatchedCreators([]);
+      setMatchState("error");
+    }
+  };
+
   const handleBriefChange = (next: BriefState) => {
+    if (!startedTracked.current) {
+      startedTracked.current = true;
+      track("brief_started");
+    }
     setBrief(next);
     setActivePresetId(null);
   };
@@ -133,15 +165,11 @@ export default function HomePage() {
     if (!preset) return;
     setBrief(preset.brief);
     setActivePresetId(preset.id);
-    setCommittedBrief(preset.brief);
-    setHasMatchedOnce(true);
-    setShowAll(false);
+    void runMatch(preset.brief);
   };
 
   const handleMatchSubmit = () => {
-    setCommittedBrief(brief);
-    setHasMatchedOnce(true);
-    setShowAll(false);
+    void runMatch(brief);
     setTimeout(
       () =>
         resultsRef.current?.scrollIntoView({
@@ -163,9 +191,8 @@ export default function HomePage() {
   const handlePackageSelect = (pkg: VideoPackage) => {
     const next = { ...brief, videoPackage: pkg };
     setBrief(next);
-    setCommittedBrief(next);
     setActivePresetId(null);
-    setHasMatchedOnce(true);
+    void runMatch(next);
     scrollToMatcher();
   };
 
@@ -253,9 +280,9 @@ export default function HomePage() {
                 Markanıza uyan <em className="italic text-accent">üreticiyi</em> seçin.
               </h2>
               <p className="mt-4 text-base text-muted leading-relaxed">
-                Ürününüzü anlatın, nişi ve platformu işaretleyin. 12 yerli
-                üretici arasından en uyumlu olanları açık fiyatlarıyla
-                gösterelim.
+                Ürününüzü anlatın, nişi, platformu ve bütçeyi işaretleyin.
+                Onaylı üreticiler arasından en uyumlu olanları açık
+                fiyatlarıyla gösterelim.
               </p>
             </div>
 
@@ -274,34 +301,77 @@ export default function HomePage() {
                   <p className="text-sm font-medium text-accent mb-1">
                     {hasMatchedOnce
                       ? "Briefinize göre güncellendi"
-                      : "Örnek brief için öneriler"}
+                      : "Brief'inizi doldurun, eşleşmeleri görün"}
                   </p>
                   <h3 className="font-display text-3xl sm:text-4xl text-ink">
                     {committedBrief.niche} · {committedBrief.platform}
                   </h3>
                 </div>
-                <button
-                  type="button"
-                  onClick={selectTopThree}
-                  className="min-h-[44px] inline-flex items-center justify-center px-5 py-2.5 rounded-full border border-line text-sm font-semibold text-ink hover:border-ink transition-colors cursor-pointer self-start sm:self-auto"
-                >
-                  Önerilen 3’lü Paketi Seç
-                </button>
+                {matchState === "matched" && (
+                  <button
+                    type="button"
+                    onClick={selectTopThree}
+                    className="min-h-[44px] inline-flex items-center justify-center px-5 py-2.5 rounded-full border border-line text-sm font-semibold text-ink hover:border-ink transition-colors cursor-pointer self-start sm:self-auto"
+                  >
+                    Önerilen 3’lü Paketi Seç
+                  </button>
+                )}
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                {visibleCreators.map((creator) => (
-                  <div key={creator.id} className="gsap-creator-card flex">
-                    <CreatorCard
-                      creator={creator}
-                      isSelected={selectedIds.includes(creator.id)}
-                      onToggleSelect={toggleSelectCreator}
-                    />
-                  </div>
-                ))}
-              </div>
+              {matchState === "loading" && (
+                <p role="status" className="text-sm text-muted py-10">
+                  Üreticiler eşleştiriliyor...
+                </p>
+              )}
 
-              {remainingCount > 0 && (
+              {matchState === "error" && (
+                <div role="alert" className="rounded-2xl border border-line bg-paper p-6 text-sm">
+                  <p className="font-semibold text-ink">Eşleşmeler şu an yüklenemedi.</p>
+                  <button
+                    type="button"
+                    onClick={() => void runMatch(committedBrief)}
+                    className="mt-3 min-h-[44px] px-5 rounded-full border border-line font-semibold hover:border-ink cursor-pointer"
+                  >
+                    Tekrar Dene
+                  </button>
+                </div>
+              )}
+
+              {matchState === "searching" && (
+                <div className="rounded-2xl border border-line bg-paper p-6 sm:p-8 max-w-2xl">
+                  <h4 className="font-display text-2xl text-ink">
+                    Sizin için üretici arıyoruz.
+                  </h4>
+                  <p className="mt-2 text-sm text-muted leading-relaxed">
+                    Bu brief&apos;e tam uyan onaylı üreticiyi şu an listeleyemiyoruz.
+                    Talebinizi bırakın, uygun üreticileri bulup size dönelim.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setIsModalOpen(true)}
+                    className="mt-5 min-h-[48px] inline-flex items-center gap-2 px-6 py-3 rounded-full bg-ink text-bone text-sm font-semibold hover:bg-accent active:scale-[0.98] transition-all cursor-pointer"
+                  >
+                    Talebimi Gönder
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
+                </div>
+              )}
+
+              {matchState === "matched" && (
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                  {visibleCreators.map((creator) => (
+                    <div key={creator.id} className="gsap-creator-card flex">
+                      <CreatorCard
+                        creator={creator}
+                        isSelected={selectedIds.includes(creator.id)}
+                        onToggleSelect={toggleSelectCreator}
+                      />
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {matchState === "matched" && remainingCount > 0 && (
                 <div className="mt-10 flex justify-center">
                   <button
                     type="button"

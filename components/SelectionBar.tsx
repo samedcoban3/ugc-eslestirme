@@ -3,6 +3,7 @@
 import React from "react";
 import { ArrowRight } from "lucide-react";
 import { MatchedCreator, VideoPackage, formatTRY } from "@/data/creators";
+import { initialsOf } from "@/lib/initials";
 
 interface SelectionBarProps {
   selectedCreators: MatchedCreator[];
@@ -32,7 +33,7 @@ export function SelectionBar({
                 title={c.name}
                 className="w-9 h-9 rounded-full bg-bone text-ink border-2 border-ink flex items-center justify-center font-display text-sm"
               >
-                {c.initials}
+                {initialsOf(c.name)}
               </span>
             ))}
             {selectedCreators.length > 4 && (
