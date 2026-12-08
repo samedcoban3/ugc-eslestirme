@@ -31,6 +31,7 @@ import {
 } from "@/data/creators";
 import { JsonLd } from "@/components/JsonLd";
 import { FAQS } from "@/data/faqs";
+import { getNichePage } from "@/data/niche-pages";
 import { BRAND_NAME } from "@/lib/config";
 import { faqLd, organizationLd } from "@/lib/jsonld";
 import { track } from "@/lib/track";
@@ -79,6 +80,21 @@ export default function HomePage() {
     () => matchedCreators.filter((c) => selectedIds.includes(c.id)),
     [matchedCreators, selectedIds]
   );
+
+  useEffect(() => {
+    const slug = new URLSearchParams(window.location.search).get("niche");
+    const page = slug ? getNichePage(slug) : undefined;
+    if (!page) return;
+    // Tek seferlik senkron: ?niche= adres parametresi ilk açılışta brief'e yansır.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setBrief((b) => ({ ...b, niche: page.niche }));
+    setActivePresetId(null);
+    const t = setTimeout(
+      () => matcherRef.current?.scrollIntoView({ block: "start" }),
+      300
+    );
+    return () => clearTimeout(t);
+  }, []);
 
   useEffect(() => {
     const header = headerRef.current;
