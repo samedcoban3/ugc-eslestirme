@@ -62,6 +62,7 @@ export function RefinePanel({ brief, onChange, onSubmit }: RefinePanelProps) {
           <textarea
             id="product-description"
             rows={3}
+            maxLength={1000}
             value={brief.productDescription}
             onChange={(e) =>
               onChange({ ...brief, productDescription: e.target.value })
@@ -128,6 +129,7 @@ export function RefinePanel({ brief, onChange, onSubmit }: RefinePanelProps) {
                 type="number"
                 inputMode="numeric"
                 min={0}
+                max={100000}
                 step={250}
                 value={brief.budgetMin}
                 onChange={(e) => setBudget("budgetMin", e.target.value)}
@@ -143,6 +145,7 @@ export function RefinePanel({ brief, onChange, onSubmit }: RefinePanelProps) {
                 type="number"
                 inputMode="numeric"
                 min={0}
+                max={100000}
                 step={250}
                 value={brief.budgetMax}
                 onChange={(e) => setBudget("budgetMax", e.target.value)}

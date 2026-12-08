@@ -28,9 +28,9 @@ export function FaqSection() {
   );
 }
 
-export function SiteFooter() {
+export function SiteFooter({ reserveBar = false }: { reserveBar?: boolean }) {
   return (
-    <footer className="border-t border-line pt-10 pb-28 sm:pb-12">
+    <footer className={`border-t border-line pt-10 ${reserveBar ? "pb-52 sm:pb-36" : "pb-12"}`}>
       <div className="mx-auto flex max-w-5xl flex-col justify-between gap-6 px-5 text-sm text-muted sm:flex-row sm:items-center sm:px-8">
         <span className="font-display text-xl text-ink">{BRAND_NAME}</span>
         <nav aria-label="Alt menü" className="flex flex-wrap items-center gap-x-6">

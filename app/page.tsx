@@ -17,6 +17,7 @@ import { FAQS } from "@/data/faqs";
 import { getNichePage } from "@/data/niche-pages";
 import { DEFAULT_BRIEF, briefForMatch } from "@/lib/brief";
 import { faqLd, organizationLd } from "@/lib/jsonld";
+import { createRequestGate } from "@/lib/request-gate";
 import { track } from "@/lib/track";
 
 export default function HomePage() {
@@ -30,6 +31,7 @@ export default function HomePage() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isApplyOpen, setIsApplyOpen] = useState(false);
   const startedTracked = useRef(false);
+  const gate = useRef(createRequestGate());
 
   const selectedCreators = useMemo(
     () => matchedCreators.filter((c) => selectedIds.includes(c.id)),
@@ -43,6 +45,11 @@ export default function HomePage() {
     // Tek seferlik senkron: ?niche= adres parametresi ilk açılışta çubuğa yansır.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setBrief((b) => ({ ...b, niche: page.niche }));
+    // Eski ziyaretten kalan sonuçlar yeni sektörün yanında görünmesin.
+    gate.current.next();
+    setMatchState("idle");
+    setMatchedCreators([]);
+    setSelectedIds([]);
   }, []);
 
   const openApply = () => {
@@ -59,20 +66,24 @@ export default function HomePage() {
     const filled = briefForMatch(next);
     setCommittedBrief(filled);
     setMatchState("loading");
+    const token = gate.current.next();
     try {
       const res = await fetch("/api/match", {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify(filled),
+        signal: AbortSignal.any([token.signal, AbortSignal.timeout(15000)]),
       });
       if (!res.ok) throw new Error("match failed");
       const data = (await res.json()) as {
         status: "matched" | "searching";
         creators: MatchedCreator[];
       };
+      if (!gate.current.isCurrent(token)) return;
       setMatchedCreators(data.creators);
       setMatchState(data.status);
     } catch {
+      if (!gate.current.isCurrent(token)) return;
       setMatchedCreators([]);
       setMatchState("error");
     }
@@ -140,7 +151,7 @@ export default function HomePage() {
         <FaqSection />
       </main>
 
-      <SiteFooter />
+      <SiteFooter reserveBar={selectedCreators.length > 0} />
 
       <SelectionBar
         selectedCreators={selectedCreators}

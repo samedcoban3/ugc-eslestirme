@@ -41,6 +41,12 @@ describe("briefForMatch", () => {
     );
   });
 
+  it("keeps a short description the user typed and pads it to a valid length", () => {
+    const filled = briefForMatch({ ...DEFAULT_BRIEF, productDescription: "Ruj seti" });
+    expect(filled.productDescription).toContain("Ruj seti");
+    expect(briefSchema.safeParse(filled).success).toBe(true);
+  });
+
   it("keeps a trimmed description of 10 or more characters", () => {
     const filled = briefForMatch({
       ...DEFAULT_BRIEF,

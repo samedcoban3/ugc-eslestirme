@@ -38,11 +38,14 @@ export function budgetRangeIdFor(min: number, max: number): string {
 
 export function briefForMatch(brief: BriefState): BriefState {
   const description = brief.productDescription.trim();
+  const fallback = `${brief.niche} ürünü için ${brief.platform} videosu`;
   return {
     ...brief,
     productDescription:
       description.length >= 10
         ? description
-        : `${brief.niche} ürünü için ${brief.platform} videosu`,
+        : description
+          ? `${description} — ${fallback}`
+          : fallback,
   };
 }

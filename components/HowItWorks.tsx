@@ -82,7 +82,7 @@ export function HowItWorks() {
               alt=""
               fill
               sizes="(min-width: 1024px) 480px, 100vw"
-              className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+              className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
             />
           </div>
           {PHOTOS.slice(1).map((src) => (
@@ -95,7 +95,7 @@ export function HowItWorks() {
                 alt=""
                 fill
                 sizes="(min-width: 1024px) 240px, 50vw"
-                className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
               />
             </div>
           ))}
