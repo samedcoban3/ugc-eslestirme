@@ -53,9 +53,14 @@ const SLOT = 4.4;
 interface HeroProps {
   onStartMatching: () => void;
   onJumpToFormats: () => void;
+  onApplyAsCreator: () => void;
 }
 
-export function Hero({ onStartMatching, onJumpToFormats }: HeroProps) {
+export function Hero({
+  onStartMatching,
+  onJumpToFormats,
+  onApplyAsCreator,
+}: HeroProps) {
   const rootRef = useRef<HTMLElement | null>(null);
   const tlRef = useRef<gsap.core.Timeline | null>(null);
   const [paused, setPaused] = useState(false);
@@ -198,11 +203,20 @@ export function Hero({ onStartMatching, onJumpToFormats }: HeroProps) {
               </button>
             </div>
 
+            <button
+              type="button"
+              onClick={onApplyAsCreator}
+              className="hero-fade min-h-[44px] inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:underline cursor-pointer self-start"
+            >
+              Üretici misiniz? Ücretsiz profil açın
+              <ArrowRight className="w-4 h-4" />
+            </button>
+
             <dl className="hero-fade grid grid-cols-3 gap-4 pt-7 border-t border-line max-w-lg">
               {[
                 ["48–72 sa", "kurgulu teslim"],
                 ["3 kanca", "her videoda"],
-                ["12 üretici", "yerli kadro"],
+                ["0 ₺", "üretici üyeliği"],
               ].map(([n, l]) => (
                 <div key={n}>
                   <dt className="font-display text-2xl sm:text-3xl text-ink">

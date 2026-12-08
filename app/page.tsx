@@ -119,6 +119,11 @@ export default function HomePage() {
     return () => ctx.revert();
   }, [committedBrief, showAll]);
 
+  const openApply = () => {
+    track("creator_apply_opened");
+    setIsApplyOpen(true);
+  };
+
   const scrollToMatcher = () =>
     matcherRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
 
@@ -228,8 +233,8 @@ export default function HomePage() {
           <div className="flex items-center gap-2.5 shrink-0">
             <button
               type="button"
-              onClick={() => setIsApplyOpen(true)}
-              className="hidden sm:inline-flex min-h-[44px] items-center px-4 py-2 rounded-full border border-line text-sm font-medium text-ink hover:border-ink transition-colors cursor-pointer"
+              onClick={openApply}
+              className="inline-flex min-h-[44px] items-center px-3 sm:px-4 py-2 rounded-full border border-line text-xs sm:text-sm font-medium text-ink hover:border-ink transition-colors cursor-pointer"
             >
               Üretici Ol
             </button>
@@ -249,6 +254,7 @@ export default function HomePage() {
         <Hero
           onStartMatching={scrollToMatcher}
           onJumpToFormats={scrollToFormats}
+          onApplyAsCreator={openApply}
         />
 
         <ThreePhoneSpread />
@@ -393,6 +399,31 @@ export default function HomePage() {
                 </div>
               )}
             </div>
+          </div>
+        </section>
+
+        <section
+          aria-label="Üretici başvurusu"
+          className="bg-bone border-t border-line py-16 sm:py-20"
+        >
+          <div className="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+            <div className="max-w-xl">
+              <h2 className="font-display text-3xl sm:text-4xl text-ink">
+                UGC üreticisi misiniz?
+              </h2>
+              <p className="mt-2 text-sm text-muted leading-relaxed">
+                Ücretsiz profilinizi açın; markaların brieflerinde öne çıkın.
+                Üyelik ücretsizdir.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={openApply}
+              className="min-h-[52px] inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full bg-ink text-bone text-sm font-semibold hover:bg-accent active:scale-[0.98] transition-all cursor-pointer shrink-0"
+            >
+              Ücretsiz Profil Aç
+              <ArrowRight className="w-4 h-4" />
+            </button>
           </div>
         </section>
 
